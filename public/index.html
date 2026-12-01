@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f6f5">
+<meta name="description" content="Marine procurement desk for tracking spare parts, delivery cutoffs, supplier performance, and quote scenarios.">
+<title>Sparewatch · Marine Procurement Intelligence</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="./"><span aria-hidden="true">◩</span> Sparewatch</a><nav aria-label="Dashboard"><a href="#orders">Orders</a><a href="#suppliers">Suppliers</a></nav></div></header>
+<main class="wrap">
+ <section class="brief"><div><p class="eyebrow">MARINE PROCUREMENT INTELLIGENCE</p><h1>Spare parts at a glance.</h1><p>See which orders might miss a vessel’s cutoff and what an on-time alternative would cost.</p></div><div class="snapshot"><span>DEMO SNAPSHOT</span><strong>29 Nov 2026</strong></div></section>
+ <div id="metrics" class="metrics"></div>
+ <section id="orders" class="section" aria-labelledby="ordersTitle">
+  <div class="section-head"><div><h2 id="ordersTitle">Order watch</h2><p id="filterInfo" role="status"></p></div><button id="export" type="button" class="outline">Export filtered orders</button></div>
+  <div class="filters"><label>Port<select id="port"></select></label><label>Category<select id="category"></select></label><label>Status<select id="orderState"><option value="all">All orders</option><option value="open">Open orders</option><option value="late">Projected misses</option><option value="tight">Tight window</option><option value="received">Received</option></select></label></div>
+  <div class="desk"><div class="order-board"><div class="table-wrap"><table><thead><tr><th scope="col">Order / part</th><th scope="col">Port</th><th scope="col">Cutoff</th><th scope="col">Status</th></tr></thead><tbody id="orderRows"></tbody></table></div><button id="moreOrders" class="more" type="button" aria-controls="orderRows" aria-expanded="false" hidden></button></div>
+  <article class="inspector" aria-labelledby="detailTitle" id="detail"><div id="detailBody"></div></article></div>
+ </section>
+ <section class="section" id="suppliers"><div class="section-head"><div><h2>Supplier scorecard</h2><p>Uses the current port, category, and status filters.</p></div></div><div id="supplierCards" class="supplier-cards"></div></section>
+ <section class="method" aria-labelledby="methodTitle"><h2 id="methodTitle">Measurement notes</h2><div><p><strong>Cutoff margin.</strong> Cutoff date minus arrival date, in calendar days. For open orders, an ETA after cutoff is a projected miss. Zero to two days early is a tight window.</p><p><strong>Modeled landed cost.</strong> Unit price × ordered quantity, plus freight. Taxes and duties are outside the demo. The delay scenario shifts all quotes by the same number of days.</p><p><strong>OTIF.</strong> On time and in full means the recorded receipt met the cutoff and delivered the ordered quantity. The denominator is received orders only. This is an illustrative snapshot with fictional transactions.</p></div></section>
+</main>
+</body>
+</html>
